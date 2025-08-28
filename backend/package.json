@@ -1,0 +1,38 @@
+{
+  "name": "atem-web-control-backend",
+  "version": "1.0.0",
+  "description": "Backend server for ATEM Software Control Web Alternative",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "build": "echo 'No build step required for Node.js'",
+    "docker:build": "docker build -t atem-backend .",
+    "docker:run": "docker run -p 3001:3001 atem-backend"
+  },
+  "keywords": [
+    "atem",
+    "blackmagic",
+    "video",
+    "switcher",
+    "control",
+    "websocket",
+    "api"
+  ],
+  "author": "ATEM Web Control",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.5",
+    "atem-connection": "^3.3.0",
+    "multer": "^1.4.5-lts.1",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

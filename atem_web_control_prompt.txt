@@ -1,0 +1,81 @@
+Prompt for AI (ATEM Software Control Web Alternative)
+
+Task:
+Create a complete, production-ready project (Node.js backend + React frontend) that acts as a responsive web alternative to Blackmagic’s ATEM Software Control, supporting both the ATEM 4 M/E Broadcast Studio 4K and the ATEM Mini simultaneously.
+
+---
+
+Backend Requirements (Node.js + Express)
+- Use the official `atem-connection` NPM library to connect and control ATEM switchers over TCP/IP.
+- Allow multiple ATEM devices to be connected at once.
+- At startup (or in a Settings page), let the user add/edit/remove ATEM IP addresses. Each ATEM should be tracked as a separate connection.
+- Provide both REST API endpoints and WebSocket events for:
+  - Switching Program/Preview inputs
+  - Triggering transitions (Cut, Auto, Mix, Dip, Wipe, DVE)
+  - Fade to Black
+  - Upstream and Downstream Keyers (chroma, luma, DVE, logos)
+  - SuperSource controls (split-screen, multi-box layout)
+  - Macros (list available macros, trigger macros)
+  - Media Pool (list slots, upload stills, clear slots)
+  - Audio Mixer (set volume, mute, solo, AFV)
+  - Multiview configuration (query what is displayed)
+- Backend must keep track of the current ATEM state and broadcast it in real time via WebSockets so the frontend always stays in sync.
+- Tech stack: `express`, `socket.io`, `atem-connection`, `multer`, `dotenv`.
+- Include a Dockerfile for the backend.
+
+---
+
+Frontend Requirements (React + Tailwind + shadcn/ui)
+- Build a responsive interface (desktop + mobile).
+- Use React, TailwindCSS, shadcn/ui, and Framer Motion for animations.
+- Provide a navigation system with tabs:
+  1. Switcher – Program/Preview rows (red/green), transition buttons (Cut, Auto, Fade to Black), transition style selector.
+  2. Media – Media Pool grid with thumbnails, upload button, clear option.
+  3. Audio – Mixer with faders for each input, mute/solo/AFV toggles.
+  4. Macros – Macro list with run buttons.
+  5. Settings – Manage ATEM devices (add IP, remove, rename).
+- Allow switching between connected ATEMs via a dropdown selector.
+- Provide visual feedback for button states.
+- Real-time updates via WebSocket (stay in sync with ATEM state).
+- Mobile layout should stack or scroll rows.
+- Include a Dockerfile for the frontend.
+
+---
+
+Project Structure
+project-root/
+  backend/
+    src/
+      index.js
+      atemManager.js
+      routes/
+      sockets/
+    package.json
+    Dockerfile
+  frontend/
+    src/
+      components/
+      pages/
+      hooks/
+    package.json
+    tailwind.config.js
+    Dockerfile
+  docker-compose.yml
+  README.md
+
+---
+
+Additional Requirements
+- Use TypeScript if possible, otherwise ES6+.
+- Clean, modular, documented code.
+- README with setup instructions: npm install / docker-compose up, default ports, adding ATEM IPs.
+- Ready for real production.
+
+---
+
+Goal:
+Deliver a web-based ATEM Software Control alternative that:
+- Runs in any browser (desktop + mobile).
+- Connects to multiple ATEM switchers at once (e.g., ATEM 4 M/E Studio 4K + ATEM Mini).
+- Provides the same core functionality as Blackmagic ATEM Software Control.
+- Has a modern, clean, animated UI.
